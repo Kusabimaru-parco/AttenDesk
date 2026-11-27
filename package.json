@@ -1,0 +1,43 @@
+{
+  "name": "attendesk-seminar-registration",
+  "version": "1.0.0",
+  "description": "AttenDesk — Sellable Seminar Registration, QR Ticketing, Automated Email & On-Site Check-in App",
+  "main": "desktop/main.js",
+  "scripts": {
+    "dev": "concurrently \"npm run dev:server\" \"npm run dev:client\"",
+    "dev:server": "node --watch server/index.js",
+    "dev:client": "npm --prefix client run dev",
+    "build": "npm --prefix client run build",
+    "start": "node server/index.js",
+    "desktop": "npm run build && electron .",
+    "build:exe": "npm run build && electron-builder --win",
+    "install:all": "npm install && npm --prefix client install"
+  },
+  "build": {
+    "appId": "app.attendesk.seminar",
+    "productName": "AttenDesk",
+    "files": [
+      "desktop/**/*",
+      "server/**/*",
+      "client/dist/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ]
+    }
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.2",
+    "nodemailer": "^6.10.0",
+    "qrcode": "^1.5.4"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
