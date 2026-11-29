@@ -38,6 +38,8 @@
     "qrcode": "^1.5.4"
   },
   "devDependencies": {
-    "concurrently": "^9.1.2"
+    "concurrently": "^9.1.2",
+    "docx": "^9.16.2",
+    "playwright-core": "^1.65.1"
   }
 }
