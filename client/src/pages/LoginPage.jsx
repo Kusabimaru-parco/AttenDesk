@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Lock, AlertCircle } from 'lucide-react';
+import { Lock, AlertCircle, ArrowRight } from 'lucide-react';
 import { apiFetch, setAuth } from '../api';
 
 export default function LoginPage({ brand, onLogin }) {
@@ -30,12 +30,14 @@ export default function LoginPage({ brand, onLogin }) {
   };
 
   return (
-    <div className="max-w-md mx-auto px-4 py-16">
-      <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-8">
-        <div className="w-12 h-12 rounded-2xl flex items-center justify-center text-white mb-5" style={{ backgroundColor: brand?.brand_color || '#4f46e5' }}>
+    <div className="min-h-[calc(100vh-4rem)] bg-[#0B0F14] bg-tech-grid flex items-center justify-center px-4 py-12">
+      <div className="w-full max-w-md bg-white rounded-3xl border border-white/10 shadow-2xl p-6 sm:p-8">
+        <div className="w-12 h-12 rounded-2xl bg-[#0B0F14] text-emerald-400 flex items-center justify-center mb-5 shadow-sm">
           <Lock className="w-6 h-6" />
         </div>
-        <h1 className="text-2xl font-bold text-slate-900">{brand?.brand_name || 'AttenDesk'} Organizer Login</h1>
+        <h1 className="text-2xl font-extrabold text-slate-900">
+          {brand?.brand_name || 'AttenDesk'} Organizer Login
+        </h1>
         <p className="text-sm text-slate-600 mt-1">
           Sign in to manage seminars, attendees, email automation, and on-site QR check-in.
         </p>
@@ -49,40 +51,40 @@ export default function LoginPage({ brand, onLogin }) {
 
         <form onSubmit={handleSubmit} className="mt-6 space-y-4">
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1">Email Address</label>
+            <label className="block text-sm font-semibold text-slate-700 mb-1.5">Email Address</label>
             <input
               type="email"
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              className="w-full px-4 py-3 rounded-xl border border-slate-300 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
             />
           </div>
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1">Password</label>
+            <label className="block text-sm font-semibold text-slate-700 mb-1.5">Password</label>
             <input
               type="password"
               required
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              className="w-full px-4 py-3 rounded-xl border border-slate-300 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
             />
           </div>
 
           <button
             type="submit"
             disabled={loading}
-            className="w-full py-2.5 px-4 rounded-xl text-sm font-semibold text-white shadow-sm hover:opacity-95 disabled:opacity-60 transition cursor-pointer"
-            style={{ backgroundColor: brand?.brand_color || '#4f46e5' }}
+            className="w-full py-3.5 px-5 rounded-full text-sm font-bold text-slate-950 bg-emerald-400 hover:bg-emerald-300 active:scale-[0.98] disabled:opacity-60 shadow-md transition inline-flex items-center justify-center gap-2 cursor-pointer"
           >
-            {loading ? 'Signing in...' : 'Sign In to Dashboard'}
+            <span>{loading ? 'Signing in...' : 'Sign In to Dashboard'}</span>
+            <ArrowRight className="w-4 h-4" />
           </button>
         </form>
 
-        <div className="mt-6 p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-600">
-          <div className="font-semibold text-slate-700">Default Demo Credentials</div>
-          <div className="mt-1 font-mono">admin@attendesk.app / admin123</div>
-          <div className="mt-1 text-slate-500">Change this in Settings or via environment variables before going live.</div>
+        <div className="mt-6 p-3.5 rounded-2xl bg-slate-50 border border-slate-200 text-xs text-slate-600">
+          <div className="font-bold text-slate-800">Default Demo Credentials</div>
+          <div className="mt-1 font-mono text-slate-900">admin@attendesk.app / admin123</div>
+          <div className="mt-1 text-slate-500">Personalize your password anytime in the Setup Wizard.</div>
         </div>
       </div>
     </div>

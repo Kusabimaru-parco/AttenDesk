@@ -124,7 +124,35 @@ async function run() {
     await page.waitForSelector('img[alt="Staff Scanner QR"]', { timeout: 10000 });
     await shot(page, '12_connect_staff_phones.png');
 
-    console.log('\nAll 12 GUI screenshots captured successfully in docs/screenshots/');
+    // Mobile 390x844 responsive verification screenshots
+    const mobileCtx = await browser.newContext({
+      viewport: { width: 390, height: 844 },
+      deviceScaleFactor: 2,
+      isMobile: true,
+    });
+    const mPage = await mobileCtx.newPage();
+    await mPage.goto(`${BASE}/`, { waitUntil: 'networkidle' });
+    const homeOverflow = await mPage.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
+    await shot(mPage, '13_mobile_home.png');
+
+    await mPage.goto(`${BASE}/login`, { waitUntil: 'networkidle' });
+    await mPage.click('button[type="submit"]:has-text("Sign In to Dashboard")');
+    await mPage.waitForURL('**/admin');
+    await mPage.waitForLoadState('networkidle');
+    const adminOverflow = await mPage.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
+    await shot(mPage, '14_mobile_dashboard.png');
+
+    await mPage.goto(`${BASE}/scanner`, { waitUntil: 'networkidle' });
+    const scannerOverflow = await mPage.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
+    await shot(mPage, '15_mobile_scanner.png');
+    await mobileCtx.close();
+
+    console.log(`[MOBILE CHECK] Horizontal overflow -> home:${homeOverflow}, admin:${adminOverflow}, scanner:${scannerOverflow}`);
+    if (homeOverflow || adminOverflow || scannerOverflow) {
+      throw new Error('Detected horizontal overflow on mobile viewport!');
+    }
+
+    console.log('\nAll desktop & mobile GUI screenshots captured successfully in docs/screenshots/');
   } finally {
     if (createdAttendeeId && authToken) {
       await fetch(`${BASE}/api/registrations/${createdAttendeeId}`, {

@@ -527,8 +527,30 @@ async function build() {
 
           new Paragraph({ children: [new PageBreak()] }),
 
-          // SECTION 4: DEPLOYMENT & SELLING CHECKLIST
-          sectionHeading('4. Production Deployment & Commercialization Checklist'),
+          // SECTION 4: MOBILE EXPERIENCE
+          sectionHeading('4. Mobile Experience (Smartphones & Tablets)'),
+          bodyPara(
+            'AttenDesk is engineered mobile-first so both attendees registering on their phones and event staff checking in guests at the door get a fast, native-app experience with zero horizontal scrolling.'
+          ),
+          ...makeScreenshotBlock(
+            '13_mobile_home.png',
+            'Figure 13: Mobile Public Portal (390px) featuring full-width touch CTAs, live Digital Pass telemetry, and stacked Bento cards.'
+          ),
+          ...makeScreenshotBlock(
+            '14_mobile_dashboard.png',
+            'Figure 14: Mobile Organizer Studio featuring 2x2 obsidian KPI cards, one-tap Staff QR access, and a fixed bottom navigation bar (Events, Scanner, Settings, Guide).'
+          ),
+          ...makeScreenshotBlock(
+            '15_mobile_scanner.png',
+            'Figure 15: Mobile Check-In Scanner optimized for one-handed phone operation at the registration desk.'
+          ),
+          bullet('Fixed Mobile Bottom Bar', 'Organizers can switch between Events, Scanner, Settings, and Guide with one thumb tap.'),
+          bullet('Mobile Attendee Cards', 'On smartphones, the attendee table automatically converts into touch-friendly cards with one-tap Check-In, QR Pass, and Email buttons.'),
+
+          new Paragraph({ children: [new PageBreak()] }),
+
+          // SECTION 5: DEPLOYMENT & SELLING CHECKLIST
+          sectionHeading('5. Production Deployment & Commercialization Checklist'),
           bodyPara(
             'Before selling or deploying AttenDesk for live client events, complete this quick production checklist:'
           ),
