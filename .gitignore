@@ -1,0 +1,21 @@
+# Dependencies
+node_modules/
+client/node_modules/
+
+# Build outputs
+client/dist/
+dist/
+
+# Environment & secrets
+.env
+.env.local
+.env.*.local
+
+# Runtime database & generated QR/uploads
+data/
+
+# Logs & OS files
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
